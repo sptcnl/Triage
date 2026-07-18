@@ -91,6 +91,24 @@ class IntakeResult(BaseModel):
     inferred: bool = Field(
         False, description="experiments가 원문에 없어 LLM이 최소 검증 실험을 제안했으면 true"
     )
+    # 영문 필드 — S2 검색·SPECTER-2·P7 입력용 (DESIGN §3 규칙 6). 등록 시점에 확보.
+    english_abstract: str | None = Field(
+        None, description="영어 학술 초록 스타일 한 문단 (150~250단어)"
+    )
+    facets_en: "FacetsEn | None" = Field(
+        None, description="4-facet의 충실한 영어 버전 (각 1~2문장)"
+    )
+
+
+class DelegatedIntake(IntakeResult):
+    """MCP 판단 위임(submit_intake)용 — 영문 필드까지 필수.
+
+    API 경로(P1 직접 호출)와 같은 스키마를 공유하되, 위임 제출에서는
+    english_abstract·facets_en 누락을 검증 단계에서 거부한다.
+    """
+
+    english_abstract: str = Field(min_length=1)
+    facets_en: "FacetsEn"
 
 
 class Idea(BaseModel):

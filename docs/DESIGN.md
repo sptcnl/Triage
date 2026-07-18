@@ -190,6 +190,7 @@ kill된 아이디어도 사유·관련 논문·facet 분해와 함께 보존 →
 4. **인용 강제**: 모든 판정 문장에 [논문번호] 인용 요구, 코드에서 인용 번호가 top-k 집합 밖이면 reject 후 재생성.
 5. **출력은 전부 JSON 스키마 고정** (Pydantic 검증, 실패 시 1회 재시도).
 6. **Semantic Scholar로 나가는 모든 텍스트(검색 쿼리, 스니펫 입력)와 SPECTER-2 임베딩 입력은 반드시 영어.** 한국어 텍스트를 그대로 쓰면 S2가 한국어 문서에 편향되고 SPECTER-2(영어 과학 문헌 모델)의 유사도 분리가 무너진다 (2026-07-18 survey 실검증에서 확인). 적용: P2 english_abstract(ideas에 저장·재사용), P4 description_en/search_query, P6 차원별 쿼리 전부 영어 생성 강제. s2.py는 비ASCII 비율 높은 입력에 경고 로그.
+7. **판단 위임 모드에서도 프롬프트·검증의 소유권은 코드에 있다. MCP는 추론 실행 위치만 바꾼다.** get_*_context는 prompts/의 지시문·ICL·입력을 그대로 전달하고(MCP 레이어에 프롬프트 텍스트 하드코딩 금지), submit_*은 API 경로와 동일한 Pydantic 스키마 + 인용 가드 + 규칙 검증(예: feasibility 최솟값 수렴)을 통과해야만 저장한다. 위임 저장은 model="mcp-delegated"로 기록해 API 콜과 비용 집계에서 구분한다.
 
 프롬프트 목록 (총 8개):
 | ID | 이름 | 역할 | 근거 |

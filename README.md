@@ -29,6 +29,18 @@ uv run pytest                            # 테스트
 
 API 키는 `.env`로 관리: `cp .env.example .env` 후 `ANTHROPIC_API_KEY` 채우기 (`SEMANTIC_SCHOLAR_API_KEY`는 선택, rate limit 완화).
 
+### MCP (Claude Code에서 대화로 심사 열람)
+
+```bash
+claude mcp add triage -- uv run --project /path/to/Triage triage-mcp
+```
+
+또는 이 저장소 안에서 Claude Code를 열면 루트의 `.mcp.json`이 자동 인식된다.
+도구: 읽기 6종(`list_ideas` `get_idea` `get_evaluations` `get_survey` `get_gate` `get_stats`) +
+쓰기 2종(`register_idea`, `decide` — decide는 사용자가 명시적으로 결정을 밝혔을 때만 호출되도록 설계).
+"8번 아이디어 심사 결과 요약해줘" 같은 요청으로 열람 도구가 연쇄 호출된다.
+survey/eval 같은 장기 실행 작업은 MCP로 노출하지 않는다 — CLI 유지.
+
 ## 참고 논문
 
 1. **ScholarEval** — 평가 프레임워크 (soundness + contribution). [arXiv:2510.16234](https://arxiv.org/abs/2510.16234)

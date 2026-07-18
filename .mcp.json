@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "triage": {
+      "command": "uv",
+      "args": ["run", "--project", ".", "triage-mcp"]
+    }
+  }
+}

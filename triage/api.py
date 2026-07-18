@@ -166,12 +166,6 @@ _LINEAGE_ARROW = re.compile(r"\d+(?:→\d+)+")
 _LINEAGE_REF = re.compile(r"(?:아이디어\s*|\b)(\d+)\s*번")
 
 
-def _title_of(row: sqlite3.Row) -> str:
-    text = (row["problem"] or row["raw_text"]).replace("\n", " ").strip()
-    first = re.split(r"(?<=[.다])\s", text, maxsplit=1)[0]
-    return first[:100] + ("…" if len(first) > 100 else "")
-
-
 def _lineage_hint(conn: sqlite3.Connection, idea_id: int, reasons: list[str]) -> list[int]:
     """decision reason에서 참조된 다른 아이디어 id를 best-effort 추출."""
     ids: set[int] = set()
@@ -216,7 +210,7 @@ def list_ideas(status: str | None = None, conn: sqlite3.Connection = Depends(get
         ]
         out.append(IdeaSummary(
             id=row["id"],
-            title=_title_of(row),
+            title=db.title_of(row),
             status=row["status"],
             target=row["target"],
             created_at=row["created_at"],

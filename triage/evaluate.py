@@ -73,12 +73,18 @@ def eval_feasibility(conn: sqlite3.Connection, idea_id: int) -> FeasibilityPaylo
 
 
 def _store_evaluation(
-    conn: sqlite3.Connection, idea_id: int, axis: str, payload_json: str, prompt_id: str
+    conn: sqlite3.Connection,
+    idea_id: int,
+    axis: str,
+    payload_json: str,
+    prompt_id: str,
+    model: str | None = None,
 ) -> None:
+    """평가 저장. model 미지정 시 라우팅 모델, MCP 위임은 'mcp-delegated'를 넘긴다."""
     with conn:
         conn.execute(
             "INSERT INTO evaluations (idea_id, axis, payload_json, model) VALUES (?, ?, ?, ?)",
-            (idea_id, axis, payload_json, config.model_for_prompt(prompt_id)),
+            (idea_id, axis, payload_json, model or config.model_for_prompt(prompt_id)),
         )
 
 

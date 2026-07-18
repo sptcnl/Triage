@@ -15,10 +15,12 @@ dependencies = [
     "apscheduler>=3.10",
     "pyyaml>=6.0",
     "python-dotenv>=1.2.2",
+    "mcp>=1.28.1",
 ]
 
 [project.scripts]
 triage = "triage.cli:app"
+triage-mcp = "triage.mcp_server:main"
 
 [dependency-groups]
 dev = [

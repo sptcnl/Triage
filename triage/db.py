@@ -163,6 +163,18 @@ def _migrate(conn: sqlite3.Connection) -> None:
             conn.execute(f"PRAGMA user_version = {i + 1}")
 
 
+def title_of(row: sqlite3.Row) -> str:
+    """아이디어 행의 표시용 제목 — problem(없으면 raw_text) 첫 문장 100자 truncate.
+
+    API 요약·MCP 요약이 공용으로 사용 (표현 일관성).
+    """
+    import re
+
+    text = (row["problem"] or row["raw_text"]).replace("\n", " ").strip()
+    first = re.split(r"(?<=[.다])\s", text, maxsplit=1)[0]
+    return first[:100] + ("…" if len(first) > 100 else "")
+
+
 def upsert_paper(
     conn: sqlite3.Connection,
     s2_id: str,
