@@ -1,0 +1,90 @@
+.openBtn {
+  width: 100%;
+  background: var(--card-muted);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-card);
+  color: var(--ink-soft);
+  font-size: 14px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.openBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+.form {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.formHead {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+}
+
+.textarea,
+.input {
+  width: 100%;
+  background: var(--card-muted);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.metaRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.metaRow .input {
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.submit {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius-control);
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cancel {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.err {
+  font-size: 13px;
+  color: var(--stamp-kill);
+}

@@ -1,9 +1,11 @@
-"""FastAPI 앱 (포트 8007 — DESIGN.md §5). 프론트엔드용 심사 열람실.
+"""FastAPI 앱 (포트 8007 — DESIGN.md §5). 프론트엔드용 심사 창구.
 
 기동: uv run uvicorn triage.api:app --port 8007
 
-읽기 + decide만 제공한다 — 장기 실행 작업(survey/eval)은 CLI/Telegram 유지.
-게이트·확정 로직은 gate.py를 그대로 호출한다 (API에 로직 중복 금지).
+읽기 + decide + 등록(register) + 파이프라인 실행 트리거를 제공한다.
+장기 실행 작업(survey/eval)은 인라인으로 돌리지 않고 jobs 큐에 넣어 분리 프로세스가
+처리한다 — 프론트는 job_id로 상태를 폴링한다. 등록(P1 1콜)만 인라인.
+비즈니스 로직은 gate/intake/evaluate/jobs를 그대로 호출한다 (API에 로직 중복 금지).
 """
 
 from __future__ import annotations
@@ -18,8 +20,8 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
-from . import config, db, gate
-from .evaluate import latest_evaluations
+from . import config, db, gate, intake, jobs
+from .evaluate import AXES, latest_evaluations
 from .jobs import kind_display
 
 
@@ -56,6 +58,9 @@ class IdeaSummary(BaseModel):
     target: str | None
     created_at: str
     verdict: str | None = Field(description="최종 decision verdict (없으면 null)")
+    gate_recommendation: str | None = Field(
+        description="확정 전 케이스의 게이트 권고 (go|pivot|kill, 가도장용 — 확정 있으면 null)"
+    )
     axes_done: list[str]
     lineage_hint: list[int] = Field(description="decision reason에서 추출한 관련 아이디어 id")
 
@@ -128,6 +133,37 @@ class DecideOut(BaseModel):
     verdict: str
     old_status: str
     new_status: str
+
+
+class RegisterIn(BaseModel):
+    raw_text: str
+    target: str | None = None
+    seed_papers: list[str] = Field(default_factory=list)
+
+    @field_validator("raw_text")
+    @classmethod
+    def not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("raw_text가 비어 있습니다.")
+        return v
+
+
+class RegisterOut(BaseModel):
+    id: int
+    status: str
+    seed_papers: list[str]
+
+
+class RunIn(BaseModel):
+    kind: Literal["survey", "eval"]
+    axis: Literal["soundness", "contribution", "novelty", "feasibility"] | None = None
+
+
+class RunOut(BaseModel):
+    job_id: int
+    idea_id: int
+    kind: str
+    status: str = "queued"
 
 
 class JobOut(BaseModel):
@@ -208,6 +244,11 @@ def list_ideas(status: str | None = None, conn: sqlite3.Connection = Depends(get
                 "SELECT DISTINCT axis FROM evaluations WHERE idea_id = ?", (row["id"],)
             )
         ]
+        # 확정 전 케이스만 게이트 권고를 계산 (가도장) — pending/hold는 도장 없음
+        recommendation = None
+        if not decisions:
+            rec, _ = gate.recommend(conn, row["id"])
+            recommendation = rec if rec in ("go", "pivot", "kill") else None
         out.append(IdeaSummary(
             id=row["id"],
             title=db.title_of(row),
@@ -215,6 +256,7 @@ def list_ideas(status: str | None = None, conn: sqlite3.Connection = Depends(get
             target=row["target"],
             created_at=row["created_at"],
             verdict=decisions[-1]["verdict"] if decisions else None,
+            gate_recommendation=recommendation,
             axes_done=sorted(axes),
             lineage_hint=_lineage_hint(conn, row["id"], [d["reason"] for d in decisions]),
         ))
@@ -300,9 +342,46 @@ def post_decide(idea_id: int, body: DecideIn, conn: sqlite3.Connection = Depends
     )
 
 
+@app.post("/ideas", response_model=RegisterOut)
+def register_idea(body: RegisterIn, conn: sqlite3.Connection = Depends(get_conn)):
+    """새 아이디어 등록 — P1 구조화 1콜(수 초~수십 초)이라 인라인. CLI add와 동일 경로."""
+    if not config.get_secret("anthropic_api_key"):
+        raise HTTPException(
+            status_code=503,
+            detail="ANTHROPIC_API_KEY 미설정 — .env에 키를 넣고 서버를 재기동하세요.",
+        )
+    idea_id, _, seeds = intake.add_idea(conn, body.raw_text, body.seed_papers, body.target)
+    return RegisterOut(id=idea_id, status="draft", seed_papers=seeds)
+
+
+@app.post("/ideas/{idea_id}/run", response_model=RunOut)
+def run_pipeline(idea_id: int, body: RunIn, conn: sqlite3.Connection = Depends(get_conn)):
+    """survey/eval을 jobs 큐에 등록하고 즉시 반환 — 분리 프로세스가 처리, /jobs로 폴링.
+
+    eval은 axis 필수. soundness/contribution/novelty는 survey(top-10)가 선행돼야 한다
+    (프론트가 순서를 강제하지만, 미선행 시 job이 실패로 기록되고 error에 힌트가 남는다).
+    """
+    if conn.execute("SELECT 1 FROM ideas WHERE id = ?", (idea_id,)).fetchone() is None:
+        raise HTTPException(status_code=404, detail=f"idea {idea_id} not found")
+    if body.kind == "eval" and body.axis is None:
+        raise HTTPException(status_code=422, detail="eval에는 axis가 필요합니다.")
+    params = {"axis": body.axis} if body.kind == "eval" else {}
+    job_id = jobs.enqueue(body.kind, idea_id, params)
+    label = f"{body.kind}({body.axis})" if body.axis else body.kind
+    return RunOut(job_id=job_id, idea_id=idea_id, kind=label)
+
+
 @app.get("/jobs", response_model=list[JobOut])
-def list_jobs(limit: int = 20, conn: sqlite3.Connection = Depends(get_conn)):
-    rows = conn.execute("SELECT * FROM jobs ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+def list_jobs(
+    limit: int = 20, idea_id: int | None = None,
+    conn: sqlite3.Connection = Depends(get_conn),
+):
+    if idea_id is not None:
+        rows = conn.execute(
+            "SELECT * FROM jobs WHERE idea_id = ? ORDER BY id DESC LIMIT ?", (idea_id, limit)
+        ).fetchall()
+    else:
+        rows = conn.execute("SELECT * FROM jobs ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
     return [
         JobOut(
             id=r["id"], idea_id=r["idea_id"], kind=kind_display(r), status=r["status"],

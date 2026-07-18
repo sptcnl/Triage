@@ -5,6 +5,7 @@ import { ApiError, type Verdict } from "../api/client";
 import { AxisCard } from "../components/AxisCard";
 import { CaseNumber } from "../components/CaseNumber";
 import { Lineage } from "../components/Lineage";
+import { RunPanel } from "../components/RunPanel";
 import { Stamp } from "../components/Stamp";
 import { StatusDot } from "../components/StatusDot";
 import styles from "./CaseDetail.module.css";
@@ -49,7 +50,13 @@ export function CaseDetail() {
             <Lineage ids={lineage} current={idea.id} />
           </div>
         </div>
-        {lastVerdict && <Stamp verdict={lastVerdict} size="lg" animate />}
+        {lastVerdict ? (
+          <Stamp verdict={lastVerdict} size="lg" animate />
+        ) : (
+          gate && ["go", "pivot", "kill"].includes(gate.recommendation) && (
+            <Stamp verdict={gate.recommendation as Verdict} size="lg" provisional />
+          )
+        )}
       </div>
 
       <section className={styles.section}>
@@ -122,6 +129,7 @@ export function CaseDetail() {
         <p className={styles.scaffold}>실험 골격: <code>{idea.scaffold_path}</code></p>
       )}
 
+      <RunPanel idea={idea} />
       <DecidePanel ideaId={idea.id} />
     </div>
   );

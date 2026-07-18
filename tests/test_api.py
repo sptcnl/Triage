@@ -81,6 +81,10 @@ def test_list_ideas_summary_fields(client):
     assert sorted(idea1["axes_done"]) == ["contribution", "feasibility", "novelty", "soundness"]
     assert idea1["lineage_hint"] == [2, 3]  # 2→6→7 체인 중 실존(2) + '3번' 참조, 6·7은 없어서 제외
     assert ideas[1]["verdict"] is None and ideas[1]["axes_done"] == []
+    # 가도장: 확정 있으면 null, 확정 없으면 go/pivot/kill 권고만 (hold/pending은 null)
+    assert idea1["gate_recommendation"] is None  # decision 존재
+    assert ideas[1]["gate_recommendation"] is None  # feasibility 미평가 → hold
+    assert ideas[2]["gate_recommendation"] == "kill"  # feasibility 1/5, 확정 없음
 
 
 def test_list_ideas_status_filter(client):
@@ -157,6 +161,62 @@ def test_jobs(client):
     assert len(jobs) == 1
     assert jobs[0]["kind"] == "eval(feasibility)"
     assert jobs[0]["status"] == "done"
+
+
+def test_jobs_filter_by_idea(client):
+    assert client.get("/jobs", params={"idea_id": 1}).json()[0]["idea_id"] == 1
+    assert client.get("/jobs", params={"idea_id": 999}).json() == []
+
+
+def test_register_idea(client, monkeypatch):
+    from triage.models import FacetsEn, IntakeResult
+
+    fake = IntakeResult(
+        problem="p", methods="m", experiments="e", purpose="pu", mechanism="me",
+        evaluation="ev", application="ap", resources_needed="r",
+        suggested_seed_papers=["2005.11401"], inferred=False,
+        english_abstract="Abs.", facets_en=FacetsEn(purpose="P", mechanism="M",
+                                                     evaluation="E", application="A"),
+    )
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setattr("triage.llm.call_llm", lambda *a, **kw: fake)
+    resp = client.post("/ideas", json={"raw_text": "새 아이디어", "target": "t",
+                                        "seed_papers": ["2506.22026"]})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["status"] == "draft"
+    assert body["seed_papers"] == ["2506.22026", "2005.11401"]  # 사용자 우선 + 제안 병합
+    assert client.get(f"/ideas/{body['id']}").json()["english_abstract"] == "Abs."
+
+
+def test_register_blank_422(client):
+    assert client.post("/ideas", json={"raw_text": "   "}).status_code == 422
+
+
+def test_run_enqueues(client, monkeypatch):
+    calls = {}
+
+    def fake_enqueue(kind, iid, params=None, spawn=True):
+        calls["c"] = (kind, iid, params)
+        return 42
+
+    monkeypatch.setattr("triage.jobs.enqueue", fake_enqueue)
+    resp = client.post("/ideas/1/run", json={"kind": "eval", "axis": "novelty"})
+    assert resp.status_code == 200
+    assert resp.json() == {"job_id": 42, "idea_id": 1, "kind": "eval(novelty)",
+                           "status": "queued"}
+    assert calls["c"] == ("eval", 1, {"axis": "novelty"})
+
+    monkeypatch.setattr("triage.jobs.enqueue", lambda *a, **kw: 43)
+    assert client.post("/ideas/1/run", json={"kind": "survey"}).json()["kind"] == "survey"
+
+
+def test_run_eval_requires_axis(client):
+    assert client.post("/ideas/1/run", json={"kind": "eval"}).status_code == 422
+
+
+def test_run_missing_idea_404(client):
+    assert client.post("/ideas/999/run", json={"kind": "survey"}).status_code == 404
 
 
 def test_stats(client):

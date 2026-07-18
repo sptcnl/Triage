@@ -8,3 +8,4 @@ jobs.log
 .pytest_cache/
 experiments/
 dist/
+.claude/

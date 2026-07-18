@@ -11,6 +11,7 @@ export interface IdeaSummary {
   target: string | null;
   created_at: string;
   verdict: string | null;
+  gate_recommendation: string | null;
   axes_done: string[];
   lineage_hint: number[];
 }
@@ -90,6 +91,32 @@ export interface JobOut {
   finished_at: string | null;
 }
 
+export interface RegisterIn {
+  raw_text: string;
+  target?: string;
+  seed_papers?: string[];
+}
+
+export interface RegisterOut {
+  id: number;
+  status: string;
+  seed_papers: string[];
+}
+
+export type Axis = "soundness" | "contribution" | "novelty" | "feasibility";
+
+export interface RunIn {
+  kind: "survey" | "eval";
+  axis?: Axis;
+}
+
+export interface RunOut {
+  job_id: number;
+  idea_id: number;
+  kind: string;
+  status: string;
+}
+
 export interface StatsOut {
   total_ideas: number;
   status_counts: Record<string, number>;
@@ -132,6 +159,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify(body),
     }),
-  jobs: (limit = 20) => request<JobOut[]>(`/jobs?limit=${limit}`),
+  jobs: (ideaId?: number, limit = 20) =>
+    request<JobOut[]>(`/jobs?limit=${limit}${ideaId != null ? `&idea_id=${ideaId}` : ""}`),
   stats: () => request<StatsOut>(`/stats`),
+  register: (body: RegisterIn) =>
+    request<RegisterOut>(`/ideas`, { method: "POST", body: JSON.stringify(body) }),
+  run: (id: number, body: RunIn) =>
+    request<RunOut>(`/ideas/${id}/run`, { method: "POST", body: JSON.stringify(body) }),
 };

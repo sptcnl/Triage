@@ -1,0 +1,119 @@
+.panel {
+  background: var(--card-muted);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin: 0 0 14px;
+}
+
+.row {
+  margin-bottom: 10px;
+}
+
+.runBtn {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+.axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.axisBtn {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+}
+
+.axisBtn:hover:not(:disabled) {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.runBtn:disabled,
+.axisBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.check {
+  color: var(--stamp-go);
+}
+
+.spin {
+  color: var(--stamp-pivot);
+}
+
+.err {
+  font-size: 13px;
+  color: var(--stamp-kill);
+  margin: 12px 0 0;
+}
+
+.jobs {
+  margin-top: 14px;
+  border-top: 1px dashed var(--rule);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.job {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.jobStatus {
+  letter-spacing: 1px;
+  color: var(--ink-faint);
+  min-width: 60px;
+}
+
+.jobStatus.done {
+  color: var(--stamp-go);
+}
+.jobStatus.running,
+.jobStatus.queued {
+  color: var(--stamp-pivot);
+}
+.jobStatus.failed {
+  color: var(--stamp-kill);
+}
+
+.jobKind {
+  color: var(--ink-soft);
+}
+
+.jobErr {
+  color: var(--stamp-kill);
+  font-family: var(--font-body);
+}

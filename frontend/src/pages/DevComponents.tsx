@@ -28,6 +28,11 @@ export function DevComponents() {
         <button className={styles.replay} onClick={() => setSlamKey((k) => k + 1)}>
           찍힘 다시 보기
         </button>
+        <div className={styles.row} style={{ marginTop: 14 }}>
+          <Stamp verdict="go" size="sm" provisional />
+          <Stamp verdict="pivot" size="sm" provisional />
+          <Stamp verdict="kill" size="lg" provisional />
+        </div>
       </Story>
 
       <Story title="CaseNumber" note="모노 · letter-spacing 1.5px · 날짜는 선택">

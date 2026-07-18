@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useIdeas, useStats } from "../api/hooks";
 import { CaseNumber } from "../components/CaseNumber";
 import { Lineage } from "../components/Lineage";
+import { RegisterForm } from "../components/RegisterForm";
 import { Stamp } from "../components/Stamp";
 import { StatusDot } from "../components/StatusDot";
 import type { Verdict } from "../api/client";
@@ -17,6 +18,7 @@ export function CaseList() {
 
   return (
     <div>
+      <RegisterForm />
       {stats && (
         <div className={styles.tray}>
           <span className={styles.trayItem}>접수 {stats.total_ideas}건</span>
@@ -47,7 +49,13 @@ export function CaseList() {
               </div>
               <div className={styles.titleRow}>
                 <h3 className={styles.title}>{idea.title}</h3>
-                {idea.verdict && <Stamp verdict={idea.verdict as Verdict} size="sm" />}
+                {idea.verdict ? (
+                  <Stamp verdict={idea.verdict as Verdict} size="sm" />
+                ) : (
+                  idea.gate_recommendation && (
+                    <Stamp verdict={idea.gate_recommendation as Verdict} size="sm" provisional />
+                  )
+                )}
               </div>
               <div className={styles.cardFoot}>
                 <span className={styles.axes}>

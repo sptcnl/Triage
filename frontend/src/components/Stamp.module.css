@@ -42,6 +42,27 @@
   padding: 6px 14px;
 }
 
+/* 가도장 — 게이트 권고(미확정): 점선 테두리 + 저채도. 확정 도장과 시각적으로 구분 */
+.provisional {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.provisional .inner {
+  border-style: dashed;
+}
+
+.tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-indent: 2px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
 /* 찍힘 — 1회만 (iteration-count 기본 1) */
 .slam {
   animation: slam 120ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
