@@ -1,0 +1,19 @@
+# backtest 입력 — 결론을 이미 아는 과거 아이디어 10개를 채우세요 (DESIGN.md §6 Phase 4).
+#
+# 필드:
+#   label:  리포트에 표시할 짧은 이름 (선택)
+#   text:   아이디어 자유 텍스트 (triage add에 넣던 것과 동일한 수준의 서술)
+#   actual: 실제 결론 — go | pivot | kill
+#   seed_papers: 쉼표 구분 seed ID (선택; 40자 hex S2 paperId 또는 YYMM.NNNNN arXiv ID)
+#
+# 아래 두 항목은 형식 예시입니다 — 실제 과거 아이디어로 교체하세요.
+
+ideas:
+  - label: "예시-1 (교체할 것)"
+    text: "여기에 과거 아이디어의 자유 텍스트 서술을 넣는다. 문제의식, 방법, 검증 계획이 드러나야 P1 구조화가 잘 된다."
+    actual: kill
+
+  - label: "예시-2 (교체할 것)"
+    text: "두 번째 과거 아이디어."
+    actual: go
+    seed_papers: "2005.11401"

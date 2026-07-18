@@ -1,0 +1,24 @@
+.lineage {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.arrow {
+  color: var(--ink-faint);
+}
+
+.other {
+  color: var(--ink-faint);
+}
+
+.other:hover {
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+.current {
+  color: var(--ink);
+  font-weight: 600;
+}

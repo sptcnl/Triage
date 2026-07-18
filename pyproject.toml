@@ -1,0 +1,37 @@
+[project]
+name = "triage"
+version = "0.1.0"
+description = "문헌 근거 기반 개인 연구 아이디어 평가 파이프라인 (ScholarEval + Idea Novelty Checker)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "typer>=0.12",
+    "pydantic>=2.7",
+    "httpx>=0.27",
+    "anthropic>=0.40",
+    "sentence-transformers>=3.0",
+    "apscheduler>=3.10",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.2.2",
+]
+
+[project.scripts]
+triage = "triage.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: 모델 다운로드/인코딩이 필요한 느린 테스트 (-m 'not slow'로 제외 가능)"]

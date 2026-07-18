@@ -1,0 +1,7 @@
+.caseNo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}

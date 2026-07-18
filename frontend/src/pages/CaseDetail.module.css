@@ -1,0 +1,231 @@
+.hint {
+  color: var(--ink-faint);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+}
+
+.title {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+
+.target {
+  border-left: 1px dashed var(--rule-strong);
+  padding-left: 10px;
+}
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
+}
+
+.facets {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+
+.facet dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.facetHint {
+  color: var(--ink-faint);
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+
+.facet dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.axes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.gateReason {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.papers {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.paperRank {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.paperMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.decision {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px dashed var(--rule);
+  font-size: 14px;
+}
+
+.decision:first-of-type {
+  border-top: none;
+}
+
+.decisionDate {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.scaffold {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.scaffold code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.decidePanel {
+  background: var(--card-muted);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+}
+
+.decideRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.verdictBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 6px 10px;
+  opacity: 0.45;
+}
+
+.verdictActive {
+  opacity: 1;
+  border-color: var(--rule-strong);
+  background: var(--card);
+}
+
+.reason {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.forceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--stamp-kill);
+  margin-top: 10px;
+}
+
+.decideActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.submit {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius-control);
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ok {
+  font-size: 13px;
+  color: var(--stamp-go);
+}
+
+.err {
+  font-size: 13px;
+  color: var(--stamp-kill);
+}

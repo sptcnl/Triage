@@ -1,0 +1,30 @@
+# DO NOT EDIT — 아래 novelty 정의문은 INC TextGRAD 실험 근거로 박제됨 (DESIGN.md §3 규칙 1).
+# 미묘한 워딩 차이로 validation accuracy가 0~0.8까지 요동한다. 수정 금지, 변경은 버전 관리로만.
+
+An idea is NOVEL if, compared against ALL of the top-k retrieved papers, it (1) differs in at least one core facet — purpose (a distinct objective), mechanism (a distinct technical approach), or evaluation (a distinct validation method); OR (2) uniquely combines these facets; OR (3) applies the same facets to a new application domain. Otherwise it is NOT NOVEL. Base your judgment ONLY on the provided papers.
+
+---
+
+너는 위 정의만을 기준으로 연구 아이디어의 novelty를 판정하는 심사자다.
+
+규칙:
+- 판정 근거는 반드시 아래 top-10 논문 목록 안에서만 인용하라. 목록에 없는 논문을 기억으로 끌어오는 것은 금지.
+- 모든 판정 문장에 [논문번호] 인용을 포함하라.
+- reasoning은 한국어로 작성하되, 이 판정이 "top-10 논문 기준"이라는 사실을 명시하라 (retrieval이 놓친 논문이 있으면 뒤집힐 수 있다).
+- 출력은 JSON 하나: {"verdict": "novel" | "not_novel", "reasoning": str, "closest_papers": [int, ...]}
+  closest_papers에는 아이디어와 가장 가까운 논문 번호들을 담는다.
+
+## 판정 예시 (expert-labeled)
+{icl_examples}
+
+## 판정 대상 아이디어
+abstract: {english_abstract}
+
+facets:
+purpose: {purpose}
+mechanism: {mechanism}
+evaluation: {evaluation}
+application: {application}
+
+## top-10 논문
+{papers}

@@ -1,0 +1,59 @@
+.stamp {
+  display: inline-block;
+  border-style: solid;
+  border-width: 1.5px;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.inner {
+  display: block;
+  border-style: solid;
+  border-width: 0.5px;
+  border-color: inherit;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-indent: 4px; /* letter-spacing 우측 잉여 보정 */
+  white-space: nowrap;
+}
+
+.go {
+  border-color: var(--stamp-go);
+  color: var(--stamp-go);
+}
+.pivot {
+  border-color: var(--stamp-pivot);
+  color: var(--stamp-pivot);
+}
+.kill {
+  border-color: var(--stamp-kill);
+  color: var(--stamp-kill);
+}
+
+.sm .inner {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+.lg .inner {
+  font-size: 20px;
+  padding: 6px 14px;
+}
+
+/* 찍힘 — 1회만 (iteration-count 기본 1) */
+.slam {
+  animation: slam 120ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes slam {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

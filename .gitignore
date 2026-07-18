@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+triage.db
+*.db-journal
+jobs.log
+.pytest_cache/
+experiments/
+dist/

@@ -1,0 +1,62 @@
+.card {
+  background: var(--card-muted);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  min-width: 140px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.outOf {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin-left: 2px;
+}
+
+.gauge {
+  height: 2px;
+  background: var(--rule);
+  margin-top: 8px;
+}
+
+.gaugeFill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.detail {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.detailOnly {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.good {
+  color: var(--stamp-go);
+}

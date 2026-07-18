@@ -1,0 +1,60 @@
+# Triage 설정 — docs/DESIGN.md 기준
+# API 키는 값이 아니라 환경변수 이름을 적는다. 로딩 시 os.environ에서 해석됨.
+
+db_path: triage.db
+
+api:
+  host: 127.0.0.1
+  port: 8007            # DESIGN.md §5 — 8000~8006 사용 중 가정
+
+# DESIGN.md §2.3.4 그대로
+resource_profile:
+  compute: "Colab T4 / RTX 단일 GPU 수준"
+  data: "공개 데이터셋만 (SEN12MS-CR 급 대용량은 스토리지 확인 필요)"
+  time_budget_weeks: 8
+  infra: "Raspberry Pi 배포 가능해야 함 (서빙 시)"
+  assets:  # 연구자 보유 자산 — P8은 이를 외부 의존이 아닌 보유 리소스로 취급
+    - "냠로그: 본인이 개발·운영하는 식단 기록 앱. 데이터 수집·동의 플로우를 직접 구현 가능하며 운영사 협조 절차 불필요"
+    - "공동 주석자 1인 가용: 냠로그 공동 사용자(파트너)가 이중 주석의 두 번째 주석자 역할 가능"
+    - "Raspberry Pi 셀프호스팅 인프라 상시 가동"
+
+# 모델 믹스 (DESIGN.md §4): P2/P3 → cheap, P1/P5/P6/P7/P8 → strong.
+# P1은 구조화 품질이 이후 전 단계를 좌우하므로 strong. P4는 미지정 — cheap으로 시작.
+# P8은 cheap에서 원문 오독(아이디어 2 "RPi 오프라인 VLM 불가" — 원문은 API 호출+GPU 불필요 명시)이
+# 확인돼 strong 확정 (2026-07-18 비교: 오독 소멸 + 아이디어 2가 임계 경계 2→3으로 권고 뒤집힘).
+models:
+  cheap: claude-haiku-4-5-20251001
+  strong: claude-sonnet-5
+  routing:
+    P1: strong   # idea_structurer
+    P2: cheap    # query_generator
+    P3: cheap    # facet_reranker
+    P4: cheap    # method_extractor
+    P4b: cheap   # relevance_filter (soundness 내부 단계)
+    P5: strong   # soundness_synth
+    P6a: strong  # dimension_extractor
+    P6r: cheap   # relevance_scorer (contribution 내부 단계)
+    P6b: cheap   # pairwise_comparator
+    P6c: strong  # contribution_synth
+    P7: strong   # novelty_judge
+    P8: strong   # feasibility_scorer — kill question이 게이트를 좌우, 오독 비용 > 모델 비용
+    P9: strong   # scaffolder — 실험 골격 계획
+    P9b: strong  # file_writer — 골격 파일 개별 생성 (거대 단일 출력 회피)
+
+# 파라미터 (DESIGN.md §4 — 논문값 vs 채택값)
+params:
+  n_embed_filter: 40        # 임베딩 필터 N (논문 100 → 40)
+  top_k: 10                 # 최종 top-k (논문값 유지)
+  relevance_threshold: 3    # contribution 관련성 임계 (≥3/5)
+  icl_examples: 8           # novelty ICL 예시 수 (시작 8 → 축적 후 15)
+  embedding_model: allenai/specter2_base
+  rerank_window: 10         # P3 슬라이딩 윈도우 크기 (RankGPT 방식)
+  rerank_step: 5            # 윈도우 이동 폭
+  feasibility_threshold: 3  # 이 미만이면 gate가 KILL 권고 (DESIGN.md §2.4)
+
+# 환경변수 이름 (값을 여기에 직접 쓰지 말 것)
+secrets:
+  semantic_scholar_api_key_env: SEMANTIC_SCHOLAR_API_KEY
+  anthropic_api_key_env: ANTHROPIC_API_KEY
+  telegram_bot_token_env: TELEGRAM_BOT_TOKEN
+  telegram_chat_id_env: TELEGRAM_CHAT_ID

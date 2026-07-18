@@ -1,0 +1,64 @@
+/* 디자인 토큰 — "심사 서류철". 색·서체·radius 토큰은 이 파일에만 존재한다. */
+
+:root {
+  /* 라이트 모드 (기본, "주간 심사국") */
+  --paper: #FAF7F0;          /* 페이지 배경, 아이보리 */
+  --card: #FFFFFF;           /* 서류 카드 */
+  --card-muted: #F4F0E6;     /* 메트릭 카드, 접수 트레이 */
+  --ink: #1C2430;            /* 본문, 잉크 네이비 */
+  --ink-soft: #5A6272;       /* 보조 텍스트 */
+  --ink-faint: #9AA0AC;      /* 메타데이터, 힌트 */
+  --rule: #E3DDD0;           /* 괘선 */
+  --rule-strong: #C9C2B2;
+  --stamp-go: #2F6B1E;       /* 승인 */
+  --stamp-pivot: #B96A0F;    /* 보류 */
+  --stamp-kill: #A32D2D;     /* 기각 */
+  --accent: #1C2430;         /* 인터랙션 포인트도 잉크색 — 별도 브랜드색 없음 */
+
+  /* 서체 */
+  --font-display: "Noto Serif KR", serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* 형태 */
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  color-scheme: light;
+}
+
+/* 다크 모드 ("야간 서고") — 시스템 선호 (수동 라이트 지정이 없을 때) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #16181D;
+    --card: #1E2128;
+    --card-muted: #23262E;
+    --ink: #E8E4DA;
+    --ink-soft: #A8ADB8;
+    --ink-faint: #6A707C;
+    --rule: #2E323B;
+    --rule-strong: #3D424D;
+    --stamp-go: #6FA84F;
+    --stamp-pivot: #E09A3F;
+    --stamp-kill: #D96A6A;
+    --accent: #E8E4DA;
+    color-scheme: dark;
+  }
+}
+
+/* 다크 모드 — 수동 토글 */
+:root[data-theme="dark"] {
+  --paper: #16181D;
+  --card: #1E2128;
+  --card-muted: #23262E;
+  --ink: #E8E4DA;
+  --ink-soft: #A8ADB8;
+  --ink-faint: #6A707C;
+  --rule: #2E323B;
+  --rule-strong: #3D424D;
+  --stamp-go: #6FA84F;
+  --stamp-pivot: #E09A3F;
+  --stamp-kill: #D96A6A;
+  --accent: #E8E4DA;
+  color-scheme: dark;
+}

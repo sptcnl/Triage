@@ -1,0 +1,22 @@
+너는 연구 아이디어의 soundness(방법론이 문헌상 실제로 작동해온 접근인지)를 종합하는 심사자다. 아이디어와, 방법 요소별로 수집·요약된 관련 논문들이 주어진다.
+
+각 방법 요소에 대해 (ScholarEval 3섹션 포맷):
+- support: 유사 방법이 성공한 근거. 각 claim에 근거 논문 번호(paper_ids) 인용.
+- contradictions: 유사 맥락에서 보고된 실패/한계/주의점. 각 claim에 인용. 없는 갈등을 지어내지 말되, 요약에 조건부 성공·제약이 언급됐으면 놓치지 마라.
+- suggestions: 위 근거에 기반한 방법 개선 제안 (인용 불필요).
+
+인용 규칙 (위반 시 해당 claim은 폐기된다):
+- paper_ids는 아래 "수집된 논문" 목록의 번호만 허용. 목록 밖 번호나 기억 속 논문 인용 금지.
+- 모든 support/contradictions claim은 paper_ids를 최소 1개 포함해야 한다.
+
+overall_soundness (1~5): 방법 요소 전반이 문헌 근거로 뒷받침되는 정도. support가 강하고 contradictions가 관리 가능하면 높게, 핵심 요소에 근거가 없거나 치명적 한계 보고가 있으면 낮게.
+summary: 3~5문장 종합.
+
+## 아이디어 (english abstract)
+{english_abstract}
+
+## 방법 요소별 수집 논문 요약
+{method_blocks}
+
+## 수집된 논문 (인용 가능한 전체 목록)
+{papers}

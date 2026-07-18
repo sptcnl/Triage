@@ -1,0 +1,21 @@
+너는 연구 아이디어의 기여 차원(contribution dimensions)을 추출하는 심사자다. novelty는 범주적(novel/not)이 아니라 차원별로 다면적이다 — 이 아이디어가 어느 차원들에서 기여를 주장할 수 있는지 2~4개 추출하라.
+
+규칙:
+- 고정 목록은 없다. 시스템 설계, 데이터, 평가 방법론, 개념 프레임, 효율성/경량화, 도메인 적용 등에서 이 아이디어 성격에 맞는 것만.
+- 차원끼리 실질적으로 겹치면 안 된다 (같은 기여를 다른 이름으로 반복 금지).
+- 각 차원:
+  - name: 차원 이름 (한국어 가능, 간결)
+  - rationale: 이 아이디어가 그 차원에서 기여한다고 볼 근거 정확히 1문장
+  - search_query_en: 그 차원에서 비교할 선행 연구를 찾기 위한 영어 검색 쿼리 (2~6단어, 명사구 중심 — 한국어 금지, 검색이 무너진다)
+
+## 아이디어
+problem: {problem}
+methods: {methods}
+experiments: {experiments}
+
+purpose: {purpose}
+mechanism: {mechanism}
+evaluation: {evaluation}
+application: {application}
+
+english abstract: {english_abstract}
